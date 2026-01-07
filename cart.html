@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* General reset and base styles */
+:root {
+    --brand-green: #58ad5b;
+    --bg-light: #fffafb;
+}
+
+body { font-family: sans-serif; background: var(--bg-light); padding: 50px; }
+
+/* Stepper (cart.PNG & bill.PNG top) */
+.stepper-bar {
+    background: var(--brand-green);
+    display: flex; justify-content: space-around;
+    padding: 15px; color: white; border-radius: 8px;
+    width: 60%; margin: 0 auto 40px;
+}
+.stepper-bar label.active { font-weight: bold; text-decoration: underline; }
+
+/* Layouts */
+.layout-flex { display: flex; gap: 30px; }
+.cart-main { flex: 2; }
+.billing-form { 
+    flex: 2; background: var(--brand-green); 
+    padding: 30px; border-radius: 20px; color: white; 
+}
+
+/* Form Styling (bill.PNG) */
+.billing-form input {
+    width: 100%; padding: 12px; margin: 10px 0;
+    border: none; border-radius: 5px;
+}
+.form-row { display: flex; gap: 10px; }
+
+/* Summary Sidebar */
+.summary-card {
+    flex: 1; background: white; padding: 20px;
+    border-radius: 10px; border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-black { 
+    width: 100%; background: black; color: white; 
+    padding: 15px; border: none; cursor: pointer; border-radius: 5px;
+}
+.btn-green { background: var(--brand-green); color: white; border: none; padding: 10px 20px; border-radius: 20px; }   </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+     <section id="cart-view" class="page-container">
+        <div class="stepper-bar">
+            <label class="active">Product card</label>
+            <label>Check out page</label>
+            <label>Payment page</label>
+        </div>
+
+        <div class="layout-flex">
+            <div class="cart-main">
+                <div class="table-header">
+                    <span>Product</span><span>Names</span><span>Quantity</span><span>Subtotal</span>
+                </div>
+                <div class="table-row">
+                    <div class="col"><img src="wheat.png" width="50"></div>
+                    <div class="col">Ashirvaad Attaas</div>
+                    <div class="col"><div class="qty"> - 1 + </div></div>
+                    <div class="col"><strong>$200</strong></div>
+                </div>
+                <div class="table-row">
+                    <div class="col"><img src="wheat.png" width="50"></div>
+                    <div class="col">Ashirvaad Attaas</div>
+                    <div class="col"><div class="qty"> - 1 + </div></div>
+                    <div class="col"><strong>$200</strong></div>
+                </div>
+                <div class="table-row">
+                    <div class="col"><img src="wheat.png" width="50"></div>
+                    <div class="col">Ashirvaad Attaas</div>
+                    <div class="col"><div class="qty"> - 1 + </div></div>
+                    <div class="col"><strong>$200</strong></div>
+                </div>
+                <div class="coupon-area">
+                    <input type="text" placeholder="Coupencode">
+                    <button class="btn-green">Apply coupen</button>
+                    <span class="clear-cart">Clear Shopping cart</span>
+                </div>
+            </div>
+
+            <aside class="summary-card">
+                <h3>Order Summary</h3>
+                <p>Subtotal: <strong>$.348</strong></p>
+                <p>Shipping: <strong>Rs.00.0</strong></p>
+                <p>Total: <strong>$.248</strong></p>
+                <a href="bill.html" id="btn-proceed-checkout" class="btn-black">Proceed to checkout</a>
+            </aside>
+        </div>
+    </section>
+
+    <section id="bill-view" class="page-container" style="display: none;">
+        <div class="stepper-bar">
+            <label>Product card</label>
+            <label class="active">Check out page</label>
+            <label>Payment page</label>
+        </div>
+
+        <div class="layout-flex">
+            <div class="billing-form">
+                <h2>Billing Details</h2>
+                <div class="form-row">
+                    <input type="text" placeholder="First Name*">
+                    <input type="text" placeholder="Last Name*">
+                </div>
+                <input type="text" placeholder="Country*">
+                <input type="text" placeholder="Street Address*">
+                <input type="text" placeholder="City*">
+                <input type="text" placeholder="State*">
+                <input type="text" placeholder="Zip Code*">
+                <input type="email" placeholder="E-Mail*">
+                <div class="address-options">
+                    <button class="btn-white">Use different billing address</button>
+                    <button class="btn-white">Same as shipping address</button>
+                </div>
+            </div>
+
+            <aside class="summary-card">
+                <h3>Order Summary</h3>
+                <p>Total: <strong>$.248</strong></p>
+                <button class="btn-black">Proceed to Payment</button>
+            </aside>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const cartView = document.getElementById('cart-view');
+    const billView = document.getElementById('bill-view');
+    const checkoutBtn = document.getElementById('btn-proceed-checkout');
+
+    checkoutBtn.addEventListener('click', () => {
+        // Hide the Cart section
+        cartView.style.display = 'none';
+        
+        // Show the Billing section
+        billView.style.display = 'block';
+        
+        // Optional: Scroll to top of the page
+        window.scrollTo(0, 0);
+    });
+});
+    </script>
+     <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

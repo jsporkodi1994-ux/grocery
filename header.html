@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Document</title>
+    <style>
+       .column {
+            float: left;
+            width: 32%;
+            padding: 10px;
+                }
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+                    }
+        .navbar ul{ list-style: none; gap: 100px;display: flex; font-size: 30px;
+            height: 60px; justify-content: center; }
+        .navbar a{color: black;text-decoration: none ;}
+        .navbar a:hover{color:black;}
+        .register{ background-color: #5cb85c ; border-radius: 10px; 
+            color: white; height: 200px; width: 200px;border: 1px solid #5cb85c  ; text-decoration: none;
+        margin-right: 40px; padding: 10px; }
+        .search{background-color: #5cb85c ; border-radius: 20px; height: 50px; width: 300px; color: white;}
+        .icon{ display: flex; gap: 15px; font-size: 50px;}
+       .profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-pic {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 100px;
+  height: 100px;
+}
+
+.profile-pic img {
+  width: 60%;
+  height: 60%;
+  object-fit: cover;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  display: none;
+  flex-direction: column;
+  min-width: 200px;
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f9f9f9;
+}
+
+.logout {
+  color: #5cb85c;
+}
+
+/* Show dropdown on hover or focus */
+.profile-container:hover .dropdown-menu,
+.profile-container:focus-within .dropdown-menu {
+  display: flex;
+}
+
+
+    </style>
+</head>
+<body>
+    
+        <div class="row">
+            <div class="column">
+                <img src="logo.PNG" alt="logo" height="150px">
+
+            </div>
+            <div class="column">
+                <input type="text" placeholder="Search Destinations" class="search">
+                <span><i class="fas fa-search"></i></span>
+                <br><br><br>
+                <nav class="navbar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="shopping.html">Shopping</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="about.html">About us</a></li>
+
+                </ul>
+                </nav>
+            </div>
+
+            <div class="column">
+                 <div class="icon">
+               <div class="profile-container">
+  <button class="profile-pic" aria-haspopup="true" aria-expanded="false">
+    <img src="face.png" alt="Profile" />
+  </button>
+
+  <div class="dropdown-menu">
+    <a href="personal.html">Personal Information →</a>
+    <a href="booking.html">My Booking →</a>
+    <a href="password.html">Password Manager →</a>
+    <a href="logout.html" class="logout">Logout →</a>
+  </div>
+</div>
+
+                       
+                <a href="wish.html">❤️</a>
+                <a href="cart.html">🛒 </a>
+                <i class="fas fa-bell"></i>
+                </div>
+                 
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const profileBtn = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-menu');
+
+    function openMenu() {
+      dropdown.style.display = 'flex';
+      profileBtn.setAttribute('aria-expanded', 'true');
+      document.addEventListener('click', onClickOutside);
+      document.addEventListener('keydown', onEscape);
+    }
+
+    function closeMenu() {
+      dropdown.style.display = 'none';
+      profileBtn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('click', onClickOutside);
+      document.removeEventListener('keydown', onEscape);
+    }
+
+    function toggleMenu() {
+      const isOpen = dropdown.style.display === 'flex';
+      isOpen ? closeMenu() : openMenu();
+    }
+
+    function onClickOutside(e) {
+      if (!dropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+        closeMenu();
+      }
+    }
+
+    function onEscape(e) {
+      if (e.key === 'Escape') {
+        closeMenu();
+        profileBtn.focus();
+      }
+    }
+
+    profileBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu();
+    });
+  });
+</script>
+
+            </div>
+        </div>
+       
+   
+</body>
+</html>

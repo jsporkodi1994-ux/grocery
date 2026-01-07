@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: serif; /* Matches the formal label style in the image */
+}
+
+.enquiry-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Left Side: Form Section */
+.form-side {
+    background-color: #4caf50; /* Green from enquiry.jpg */
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    flex: 1;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    color: #1a3a1c;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.input-group textarea {
+    height: 200px;
+    resize: none;
+}
+
+/* Right Side: Image Section */
+.image-side {
+    flex: 1;
+    background: url('https://images.unsplash.com/photo-1549923746-c502d488b3ea?auto=format&fit=crop&w=1000&q=80') no-repeat center center/cover;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .enquiry-container {
+        flex-direction: column;
+    }
+    .image-side {
+        height: 300px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <section class="enquiry-container">
+        <div class="form-side">
+            <form action="#">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>First Name*</label>
+                        <input type="text" placeholder="Ex.john">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name*</label>
+                        <input type="text" placeholder="Ex.Doe">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>E-mail*</label>
+                        <input type="email" placeholder="example@gmail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone*</label>
+                        <input type="tel" placeholder="enter phone num">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Subject*</label>
+                    <input type="text" placeholder="Enter here">
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message*</label>
+                    <textarea placeholder="Enter here"></textarea>
+                </div>
+            </form>
+        </div>
+
+        <div class="image-side"><img src="enquiry.png" width="100%"></div>
+    </section>
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

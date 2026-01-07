@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .column {
+            float: left;
+            width: 40%;
+            padding: 10px;
+                }
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+                    }
+
+                    .column1 {
+            float: left;
+            width: 32%;
+            padding: 10px;
+                }
+        .row:after1 {
+            content: "";
+            display: table;
+            clear: both;
+                    }
+        
+    .team_member{ width: 80%;}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <h2 style="text-align: center;">About Us</h2>
+    <br><br>
+    <div class="row">
+        <div class="column">
+            <img src="ab1.png" alt="purchase" width="80%">
+        </div>
+        <div class="column">
+            <h4>About Us</h4>
+            <h3>Your Trusted Partner in</h3>
+            <h2 style="color: #5cb85c;">Fresh Grocery Delivery</h2>
+            <p>A Grocery store is a retail store that primarily sells a general line 
+                of food , such as fruits , vegetables , meat, poultry, canned and froxen foods , Synonyms 
+                for grocery stores include supermarkets and food stores.
+            </p>
+        </div>
+    </div>
+    <div class="founder">
+        <h2 style="text-align: center;">Jenny Alexa</h2>
+        <h4 style="text-align: center;">Our Founder</h4>
+        <img src="ab2.png" alt="founder" width="70%" height="400px"  >
+    </div>
+    <div class="team">
+        <h4 style="text-align: center;">Our Team</h4>
+        <h3 style="text-align: center;">Meet the Passionate</h3>
+        <h3 style="text-align: center;color: #5cb85c;"> Team Behind Our Success</h3>
+        <div class="row1">
+            <div class="column1">
+                <img src="ab3.png" alt="team1" class="team_member">
+                <br>
+                <h4 style="text-align: center;">Bessi Cooper <br> CEO</h4>   
+            </div>
+            <div class="column1">
+                <img src="ab4.png" alt="team1" class="team_member">
+                <br>
+                <h4 style="text-align: center;">JaneCooper <br> General Manager</h4>   
+            </div>
+            <div class="column1">
+                <img src="ab5.png" alt="team1" class="team_member">
+                <br>
+                <h4 style="text-align: center;">Robert Axe <br> Sales Executive</h4>   
+            </div>
+
+        </div>
+    
+    
+    
+    </div>
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         .column {
+            float: left;
+            width: 40%;
+            padding: 10px;
+                }
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+                    }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <h2 style="text-align: center;">Contact Us</h2>
+    <p>We're here to help you make your house feel like home.</p>
+    <p>Whether you have questions about a product , need help with your order , or simply want advice on styling your space- our team is ready to assist.</p>
+
+    <div class="row">
+        <div class="column">
+            <section class="contact-info">
+                <div class="contact-item">
+                     <img src="road.png" alt="Road map icon">
+                    <div>
+                        <h3>Address:</h3>
+                        <p>123 Creative learn street, Roman City, TX 54321</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa fa-phone-alt phone-icon" width="5%" height="5%"></i>
+                    <div>
+                         <h3>Phone:</h3>
+                        <p>+1 234 567 890</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="orange-footer">
+                <div class="footer-top">
+                    <div class="footer-col branding">
+                        
+                        <p>Follow Us On :</p>
+                        <div class="social-row">
+                            <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="FB" width="5%">
+                            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="IG" width="5%" >
+                            
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <div class="column">
+            <img src="contact.png" alt="contact" width="40%">
+        </div>
+    </div>
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

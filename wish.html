@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background-color: #fff; padding: 40px; }
+
+.page-title { text-align: center; margin-bottom: 40px; font-weight: 400; }
+
+/* Table Styling */
+.wishlist-table {
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-header {
+    background-color: #4caf50; /* Green from wish.PNG */
+    color: white;
+    display: flex;
+    padding: 20px 0;
+    font-weight: 500;
+}
+
+.table-row {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #333;
+    padding: 10px 0;
+}
+
+.col { flex: 1; text-align: center; font-size: 15px; }
+
+.product-img img {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.product-price { font-weight: bold; font-size: 18px; }
+.stock-status { color: #fbc02d; } /* Orange/Yellow from image */
+
+.cart-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Footer Styling */
+.wishlist-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.share-section { display: flex; align-items: center; gap: 15px; }
+.share-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: #999;
+    width: 250px;
+}
+
+.copy-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #fbc02d;
+    cursor: pointer;
+    margin-right: 20px;
+    text-decoration: none;
+    font-size: 16px;
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="wishlist-container">
+        <h1 class="page-title">Wishlist Section</h1>
+
+        <div class="wishlist-table">
+            <div class="table-header">
+                <span class="col">Product</span>
+                <span class="col">Names</span>
+                <span class="col">Price</span>
+                <span class="col">Date Added</span>
+                <span class="col">Stock Status</span>
+                <span class="col"></span> </div>
+
+            <div class="table-row">
+                <div class="col product-img"><img src="wheat.png" alt="Atta"></div>
+                <div class="col product-name">Ashirvaad Attaas</div>
+                <div class="col product-price">$200</div>
+                <div class="col product-date">22 July 2025</div>
+                <div class="col stock-status">InStock</div>
+                <div class="col action"><button class="cart-btn">Add to Cart</button></div>
+            </div>
+
+            <div class="table-row">
+                <div class="col product-img"><img src="banana.png" alt="Banana"></div>
+                <div class="col product-name">Fresh Bananana</div>
+                <div class="col product-price">$14</div>
+                <div class="col product-date">22 July 2025</div>
+                <div class="col stock-status">InStock</div>
+                <div class="col action"><button class="cart-btn">Add to Cart</button></div>
+            </div>
+
+            <div class="table-row">
+                <div class="col product-img"><img src="cabbage.png" alt="Cabbage"></div>
+                <div class="col product-name">Cabbage</div>
+                <div class="col product-price">$134</div>
+                <div class="col product-date">22 July 2025</div>
+                <div class="col stock-status">InStock</div>
+                <div class="col action"><button class="cart-btn">Add to Cart</button></div>
+            </div>
+        </div>
+
+        <div class="wishlist-footer">
+            <div class="share-section">
+                <span>Wishlist link</span>
+                <input type="text" id="wishlistUrl" value="http://example.com" readonly>
+                <button class="copy-btn" id="copyBtn">Copy link</button>
+            </div>
+            <div class="global-actions">
+                <button class="clear-btn">clear Wishlist</button>
+                <button class="cart-btn large">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+     <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #a3e635; /* Lime green */
+  color: #1a2e05;
+  font-size: 12px;
+  padding: 4px 8px;
+  font-weight: bold;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #10b981;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.content {
+  padding: 15px;
+  background-color: #f9f9f9;
+}
+
+.category {
+  color: #10b981;
+  font-size: 14px;
+  margin: 0;
+}
+
+.title {
+  font-size: 16px;
+  margin: 5px 0;
+  color: #333;
+}
+
+.weight {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 18px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.rating {
+  font-size: 14px;
+  color: #fbbf24;
+}
+
+.add-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-btn:hover {
+  background: #eee;
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <div class="product-grid">
+  <a href="wheat.html">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="banana.png" alt="Banana">
+    <div class="content">
+      <p class="category">Fruits</p>
+      <h3 class="title">Banana</h3>
+      <p class="weight">500g</p>
+      <div class="footer">
+        <span class="price">$14</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div></a>
+<a href="wheat.html">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="choc.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Snacks & Sweets</p>
+      <h3 class="title">Box of Chocolate</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$234</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div></a>
+  <a href="wheat.html">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="onion1.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Vegetable</p>
+      <h3 class="title">Red Onion</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$234</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div></a>
+
+  <a href="wheat.html">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="fruit.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Fruits</p>
+      <h3 class="title">Fresh Green Apple</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$234</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div></a>
+  </div>
+
+ 
+  </div>
+
+     <div class="product-grid">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="oil.png" alt="Banana">
+    <div class="content">
+      <p class="category">Grocery</p>
+      <h3 class="title">Olive Oil</h3>
+      <p class="weight">500g</p>
+      <div class="footer">
+        <span class="price">$450</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="ragi.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Grocery</p>
+      <h3 class="title">Ragi Flour</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$234</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="gold.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Grocery</p>
+      <h3 class="title">Gold Winner</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$114</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="ragi.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Grocery</p>
+      <h3 class="title">Ragi Flour</h3>
+      <p class="weight">250g</p>
+      <div class="footer">
+        <span class="price">$320</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+ 
+  </div>
+
+     <div class="product-grid">
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="onion1.png" alt="Banana">
+    <div class="content">
+      <p class="category">Fruits</p>
+      <h3 class="title">Red Onion</h3>
+      <p class="weight">500g</p>
+      <div class="footer">
+        <span class="price">$114</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="riceflour.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Grocery</p>
+      <h3 class="title">Rice Flour</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$234</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="pomogranate.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Fruits</p>
+      <h3 class="title">Pomogranate</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$144</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="badge">20% off</div>
+    <button class="wishlist-btn">❤</button>
+    <img src="dragon.png" alt="Chocolate">
+    <div class="content">
+      <p class="category">Fruits</p>
+      <h3 class="title">Dragon Fruit</h3>
+      <p class="weight">750g</p>
+      <div class="footer">
+        <span class="price">$536</span>
+        <div class="rating">★ 4.5</div>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+ 
+  </div>
+
+   <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

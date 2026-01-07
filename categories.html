@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Layout & Sidebar */
+.app-container { display: flex; font-family: sans-serif; }
+.sidebar { width: 280px; padding: 20px; border-right: 1px solid #eee; }
+
+.filter-header { 
+    font-size: 24px; cursor: pointer; display: flex; 
+    justify-content: space-between; margin-bottom: 20px;
+}
+
+/* Dropdown Menu (drop.PNG style) */
+.dropdown-menu {
+    background-color: #58ad5b; /* Green from drop.PNG */
+    color: white; padding: 20px; border-radius: 4px; margin-bottom: 20px;
+}
+.hidden { display: none; }
+.menu-section h4 { margin: 15px 0 10px; font-weight: normal; font-size: 18px; }
+.menu-section label { display: block; margin: 8px 0; font-size: 14px; cursor: pointer; }
+.menu-footer { border-top: 1px solid #77bd7a; padding-top: 15px; font-size: 18px; }
+
+.sidebar-promo img { width: 100%; border-radius: 5px; cursor: pointer; }
+
+/* Main Product Grid (category.jpg style) */
+.content-area { flex: 1; padding: 40px; text-align: center; background: #fff; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+
+.card { border: 1px solid #efefef; position: relative; border-radius: 4px; overflow: hidden; }
+.discount-badge { position: absolute; top: 10px; left: 10px; background: #c6e33d; padding: 4px 6px; font-size: 11px; }
+.wishlist-btn { position: absolute; top: 10px; right: 10px; color: #1e7d34; border: none; background: none; font-size: 20px; cursor: pointer; }
+
+.img-box { height: 180px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.img-box img { max-height: 100%; }
+
+.card-details { background: #f8f8f8; padding: 15px; text-align: left; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.cat-label { color: #58ad5b; font-size: 13px; }
+.rating { color: #fcc203; font-size: 13px; }
+.unit { color: #999; font-size: 12px; margin: 5px 0; }
+.price { font-size: 18px; font-weight: bold; }
+.add-btn { background: #fff; border: 1px solid #ccc; border-radius: 15px; padding: 4px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+      
+     <div id="header-placeholder"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="filter-header" id="filterToggle" style="cursor: pointer;">
+                <span>Filter</span>
+                <span class="arrow">⌄</span>
+            </div>
+
+            <div class="dropdown-menu hidden" id="dropdownMenu">
+                <div class="menu-section">
+                    <h4>Types of products</h4>
+                    <label><input type="checkbox"> Groceries</label>
+                    <label><input type="checkbox"> Fresh Fruits</label>
+                    <label><input type="checkbox"> Milk & Egg</label>
+                    <label><input type="checkbox"> Bakery</label>
+                    <label><input type="checkbox"> Vegetables</label>
+                    <label><input type="checkbox"> Dry Fruits</label>
+                </div>
+
+                <div class="menu-section">
+                    <h4>Special offer</h4>
+                    <label><input type="radio" name="offer"> Discount</label>
+                    <label><input type="radio" name="offer"> Last minute-deals</label>
+                    <label><input type="radio" name="offer"> All-inclusive</label>
+                </div>
+
+                <div class="menu-section">
+                    <h4>Prices Section</h4>
+                    <label><input type="radio" name="price"> Low to High</label>
+                    <label><input type="radio" name="price"> High to Low</label>
+                    <label><input type="radio" name="price"> 2500 & Below</label>
+                </div>
+
+                <div class="menu-footer">Ratings</div>
+            </div>
+
+            <div class="sidebar-image" id="imageToggle" style="cursor: pointer;">
+                <img src="side.png" alt="Grocery Store">
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <h2 class="title">Categories</h2>
+            <div class="product-grid">
+                <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="wheat.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Ashirvaad Atta</h3>
+                        <p class="unit">1kg</p>
+                        <div class="row footer">
+                            <span class="price">$200</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="almond.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Almond</h3>
+                        <p class="unit">750 g</p>
+                        <div class="row footer">
+                            <span class="price">$134</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="sugar.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>sugar</h3>
+                        <p class="unit">1kg</p>
+                        <div class="row footer">
+                            <span class="price">$50</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+
+                  <div class="product-grid">
+                <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="oil.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Olive oil</h3>
+                        <p class="unit">500 g</p>
+                        <div class="row footer">
+                            <span class="price">$450</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="ragi.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Ragi Flour</h3>
+                        <p class="unit">750 g</p>
+                        <div class="row footer">
+                            <span class="price">$234</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="gold.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Gold Winner</h3>
+                        <p class="unit">750g</p>
+                        <div class="row footer">
+                            <span class="price">$114</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+
+                  <div class="product-grid">
+                <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="dates.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Dates</h3>
+                        <p class="unit">1kg</p>
+                        <div class="row footer">
+                            <span class="price">$114</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="riceflour.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Rice Flour</h3>
+                        <p class="unit">750 g</p>
+                        <div class="row footer">
+                            <span class="price">$332</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <span class="discount-badge">20% off</span>
+                    <button class="wishlist-btn">❤</button>
+                    <div class="img-box">
+                        <img src="ghee.png" alt="Ashirvaad Atta">
+                    </div>
+                    <div class="card-details">
+                        <div class="row">
+                            <span class="cat-label">Grocery</span>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <h3>Ghee</h3>
+                        <p class="unit">1kg</p>
+                        <div class="row footer">
+                            <span class="price">$144</span>
+                            <button class="add-btn">Add 🛒</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+  const filterMenu = document.getElementById("filterMenu");
+  const imageToggle = document.getElementById("imageToggle");
+  const filterToggle = document.getElementById("filterToggle");
+  const arrow = document.getElementById("arrow");
+
+  // Function to toggle the menu
+  const toggleMenu = () => {
+    filterMenu.classList.toggle("hidden");
+    
+    // Optional: Rotate arrow when open
+    if (filterMenu.classList.contains("hidden")) {
+      arrow.style.transform = "rotate(0deg)";
+    } else {
+      arrow.style.transform = "rotate(180deg)";
+    }
+  };
+
+  // Add click events to both the header and the image
+  imageToggle.addEventListener("click", toggleMenu);
+  filterToggle.addEventListener("click", toggleMenu);
+});
+    </script>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

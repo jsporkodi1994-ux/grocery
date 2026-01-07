@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <section id="bill-view" class="page-container" style="display: none;">
+        <div class="stepper-bar">
+            <label>Product card</label>
+            <label class="active">Check out page</label>
+            <label>Payment page</label>
+        </div>
+
+        <div class="layout-flex">
+            <div class="billing-form">
+                <h2>Billing Details</h2>
+                <div class="form-row">
+                    <input type="text" placeholder="First Name*">
+                    <input type="text" placeholder="Last Name*">
+                </div>
+                <input type="text" placeholder="Country*">
+                <input type="text" placeholder="Street Address*">
+                <input type="text" placeholder="City*">
+                <input type="text" placeholder="State*">
+                <input type="text" placeholder="Zip Code*">
+                <input type="email" placeholder="E-Mail*">
+                <div class="address-options">
+                    <button class="btn-white">Use different billing address</button>
+                    <button class="btn-white">Same as shipping address</button>
+                </div>
+            </div>
+
+            <aside class="summary-card">
+                <h3>Order Summary</h3>
+                <p>Total: <strong>$.248</strong></p>
+                <button class="btn-black">Proceed to Payment</button>
+            </aside>
+        </div>
+    </section>
+</body>
+</html>

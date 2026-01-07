@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background-color: #fffafb; padding: 40px; }
+
+.track-container { max-width: 1000px; margin: 0 auto; }
+.page-title { text-align: center; margin-bottom: 20px; font-weight: normal; }
+.status-label { font-size: 18px; margin-bottom: 15px; }
+.order-id { font-size: 14px; margin-bottom: 30px; }
+
+/* Progress Card Styles */
+.progress-card {
+    background-color: #58ad5b; /* Green from track.PNG */
+    border-radius: 12px;
+    padding: 60px 40px;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.progress-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+    flex: 1;
+}
+
+.step-name { display: block; font-size: 13px; margin-bottom: 10px; }
+
+.node {
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 2px; /* Square with slight roundness per image */
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.step.completed .node { background: #d4e157; color: #333; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+.line {
+    height: 4px;
+    background: #fff;
+    flex: 1;
+    margin: 0 -10px;
+    z-index: 1;
+}
+
+.line.active { background: #d4e157; }
+
+.step-date { font-size: 11px; margin-top: 10px; opacity: 0.9; line-height: 1.4; }
+
+/* Product List Styles */
+.product-item {
+    display: flex;
+    align-items: center;
+    border: 1px solid #999;
+    background: white;
+    margin-bottom: 15px;
+}
+
+.img-container {
+    width: 120px;
+    height: 120px;
+    border-right: 1px solid #999;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.img-container img { max-height: 100%; }
+
+.details, .delivery-date, .price {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+}
+    </style>
+</head>
+<body>
+    
+<div id="header-placeholder"></div>
+    <div class="track-container">
+        <h1 class="page-title">Track Your Order</h1>
+        <p class="status-label">order status</p>
+        <p class="order-id">Order Id: SJKD456FH</p>
+
+        <div class="progress-card">
+            <div class="progress-track">
+                <div class="step completed">
+                    <span class="step-name">Order Placed</span>
+                    <div class="node"><span class="check">✔</span></div>
+                    <div class="step-date">28 June 2025<br>11 AM</div>
+                </div>
+
+                <div class="line active"></div>
+
+                <div class="step completed">
+                    <span class="step-name">Accepted</span>
+                    <div class="node"><span class="check">✔</span></div>
+                    <div class="step-date">28 June 2025<br>11:15 AM</div>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <span class="step-name">In Progress</span>
+                    <div class="node"></div>
+                    <div class="step-date">Expected<br>28 June 2025</div>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <span class="step-name">On The Way</span>
+                    <div class="node"></div>
+                    <div class="step-date">Expected<br>28 June 2025</div>
+                </div>
+
+                <div class="line"></div>
+
+                <div class="step">
+                    <span class="step-name">Delivered</span>
+                    <div class="node"></div>
+                    <div class="step-date">Expected<br>28 June 2025</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-list">
+            <div class="product-item">
+                <div class="img-container"><img src="wheat.png" alt="Atta"></div>
+                <div class="details">Ashirvaad Attaas</div>
+                <div class="delivery-date">22 August 2025</div>
+                <div class="price">$200</div>
+            </div>
+
+            <div class="product-item">
+                <div class="img-container"><img src="banana.png" alt="Atta"></div>
+                <div class="details">Banana</div>
+                <div class="delivery-date">22 August 2025</div>
+                <div class="price">$14</div>
+            </div>
+
+            <div class="product-item">
+                <div class="img-container"><img src="cabbage.png" alt="Atta"></div>
+                <div class="details">Cabbage</div>
+                <div class="delivery-date">22 August 2025</div>
+                <div class="price">$134</div>
+            </div>
+            </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>
